@@ -1,0 +1,1159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Shruti Tambare | Portfolio</title>
+
+
+  <style>
+    
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Segoe UI', sans-serif;
+  line-height: 1.6;
+  color: #333;
+  background-color: #f9f9f9;
+}
+
+img {
+  max-width: 100%;
+  display: block;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+.container {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/*TYPOGRAPHY*/
+h1, h2, h3 {
+  font-weight: bold;
+  margin-bottom: 20px;
+}
+
+h1 span,
+h2 span {
+  background: linear-gradient(to right, #e91e63, #2196f3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+p {
+  margin-bottom: 15px;
+}
+
+/* NAVBAR*/
+.navbar {
+  background: #fff;
+  border-bottom: 1px solid #ddd;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+.navbar .container {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+}
+
+.logo {
+  font-size: 1.8rem;
+  font-weight: 700;
+}
+
+.logo span {
+  background: linear-gradient(to right, #e91e63, #2196f3);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+}
+
+.nav-links {
+  list-style: none;
+  display: flex;
+  gap: 25px;
+}
+
+.nav-links li a {
+  font-weight: 500;
+  transition: color 0.3s ease;
+}
+
+.nav-links li a:hover {
+  color: #e91e63;
+}
+
+/* HAMBURGER MENU*/
+.hamburger {
+  display: none;
+  flex-direction: column;
+  cursor: pointer;
+  gap: 5px;
+}
+
+.hamburger span {
+  display: block;
+  height: 3px;
+  width: 25px;
+  background-color: #333;
+  border-radius: 3px;
+  transition: all 0.3s ease;
+}
+
+/*.... HERO SECTION ....*/
+.hero-section {
+  position: relative;
+  background: url('assets/hero-bg.jpg') center/cover no-repeat;
+  height: 100vh;
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: center; 
+  padding: 20px;
+}
+
+/* Overlay */
+.hero-section .overlay {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to bottom right, #cf4131, #2196f3cc);
+}
+
+/* HERO CONTENT */
+.hero-content {
+  position: relative;
+  z-index: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+  width: 100%; 
+  max-width: 1200px; 
+}
+
+/* Desktop/tablet layout */
+@media (min-width: 768px) {
+  .hero-content {
+    flex-direction: row;
+    justify-content: space-between;
+    align-items: center;
+  }
+}
+
+/* HERO TEXT */
+.hero-text {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+}
+
+/* Headings */
+.hero-text h1 {
+  font-size: 2.5rem;
+  margin-bottom: 10px;
+  line-height: 1.2;
+}
+
+.name {
+  display: inline-block;
+  background: linear-gradient(135deg, #ffcc00, #ff8c00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+  letter-spacing: 1px;
+  overflow: hidden;
+  white-space: nowrap;
+  border-right: 3px solid #ff8c00;
+  margin-left: 0.3em;
+  animation: blink 0.6s step-end infinite;
+}
+
+/* Blinking cursor */
+@keyframes blink {
+  50% {
+    border-color: transparent;
+  }
+}
+
+.typing-animation {
+  display: inline-flex;
+  align-items: center;
+  font-size: 2rem;
+  white-space: nowrap;
+}
+
+
+/* Text */
+.hero-text .tagline {
+  font-size: 1.8rem;
+  color: #ffcc00;
+}
+
+.hero-text .subtext {
+  font-size: 1.1rem;
+  margin-bottom: 20px;
+  max-width: 600px; 
+}
+
+/* BUTTONS */
+.hero-buttons {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+}
+
+.btn {
+  padding: 12px 20px;
+  border-radius: 6px;
+  font-weight: 600;
+  display: inline-block;
+  transition: background  0.3s ease, color 0.3s ease;
+}
+
+.btn.primary{
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+
+}
+.btn.primary:hover{
+  background: #fff;
+  color: #2196f3;
+}
+
+
+.btn.outline {
+  background: transparent;
+  border: 2px solid #fff;
+  color: #fff;
+}
+
+.btn.outline:hover {
+  background: #fff;
+  color: #2196f3;
+}
+
+.btn.small {
+  padding: 8px 14px;
+  font-size: 0.9rem;
+  border: 2px solid #e91e63;
+  background: #fff;
+  color: #e91e63;
+  margin-top: 10px;
+}
+
+.btn.small:hover {
+  background: #2196f3;
+  color: #fff;
+}
+
+/* HERO IMAGE */
+.hero-image {
+  position: relative; 
+  display: flex;
+  justify-content: center;
+}
+
+.hero-image img {
+  width: 250px;
+  height: 300px;
+  border-radius: 50%;
+  border: 5px solid #fff;
+  object-fit: cover;
+  box-shadow:
+    0 10px 25px rgba(0, 0, 0, 0.3),         
+    0 20px 40px rgba(33, 150, 243, 0.6);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.hero-image img:hover {
+  transform: scale(1.05);
+  box-shadow:
+    0 15px 40px rgba(0, 0, 0, 0.4),
+    0 30px 60px rgba(33, 150, 243, 0.8);
+}
+
+.hero-image::after {
+  content: '';
+  position: absolute;
+  bottom: -15px;
+  width: 180px;
+  height: 40px;
+  background: radial-gradient(ellipse at center, rgba(33,150,243,0.7), transparent 70%);
+  filter: blur(15px);
+  z-index: 0;
+  opacity: 0.8;
+  transition: opacity 0.3s ease, transform 0.3s ease;
+}
+
+.hero-image:hover::after {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* RESPONSIVE ADJUSTMENT */
+/* Tablets*/
+@media (max-width: 992px) {
+  .hero-content {
+    flex-direction: column-reverse; /* ✅ Image below text on tablets */
+    align-items: center;
+    text-align: center; /* ✅ removed the extra slash */
+  }
+
+  .hero-text {
+    align-items: center;
+    text-align: center;
+  }
+
+  .hero-text h1 {
+    font-size: 2rem; /* ✅ Smaller heading */
+  }
+
+  .hero-text .tagline {
+    font-size: 1.3rem;
+  }
+
+  .hero-text .subtext {
+    font-size: 1rem;
+    max-width: 90%;
+  }
+
+  .hero-image img {
+    width: 200px;
+    height: 220px;
+    margin-bottom: 20px;
+    box-shadow:
+      0 8px 20px rgba(0, 0, 0, 0.3),
+      0 15px 35px rgba(33, 150, 243, 0.6); /* ✅ adjusted glow for smaller image */
+  }
+
+  .hero-image::after {
+    width: 140px;
+    height: 30px;
+  }
+}
+
+/* Mobile phones */ 
+@media (max-width: 600px) {
+  .hero-section {
+    height: auto; /* ✅ Allow flexible height */
+    padding: 60px 20px;
+  }
+
+  .hero-text h1 {
+    font-size: 1.8rem;
+  }
+
+  .hero-text .tagline {
+    font-size: 1.1rem;
+  }
+
+  .hero-text .subtext {
+    font-size: 0.95rem;
+  }
+
+  .hero-buttons {
+    flex-direction: column; /* ✅ Stack buttons vertically */
+    align-items: center;
+  }
+
+  .btn {
+    width: 80%;
+    text-align: center;
+  }
+
+  .hero-image img {
+    width: 180px;
+    height: 200px;
+    box-shadow:
+      0 6px 18px rgba(0, 0, 0, 0.3),
+      0 12px 25px rgba(33, 150, 243, 0.6); /* ✅ scaled-down glow for mobile */
+  }
+
+  .hero-image::after {
+    width: 120px;
+    height: 25px;
+  }
+}
+
+/*....SECTIONS....*/
+section {
+  padding: 80px 20px;
+  text-align: center;
+}
+
+.divider {
+  width: 80px;
+  height: 4px;
+  background: linear-gradient(to right, #e91e63, #2196f3);
+  margin: 0 auto 40px;
+  border-radius: 2px;
+}
+
+/*ABOUT SECTION */
+.about-section {
+  background: linear-gradient(to bottom right, #f8bbd0, #90caf9);
+  padding: 80px 20px;
+}
+
+.about-card {
+  background: #fff;
+  padding: 30px;
+  border-radius: 8px;
+  box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.8;
+  color: #444;
+}
+
+.about-card strong {
+  color: #e91e63;
+}
+
+/* SKILLS SECTION*/
+.skills-section {
+  background: linear-gradient(to bottom right, #f8bbd0, #90caf9);
+  padding: 80px 20px;
+}
+
+.skills-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 40px;
+}
+
+.skill-card {
+  background: #fff;
+  border-radius: 6px;
+  padding: 20px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+  transition: transform 0.3s ease;
+  text-align: center;
+}
+
+.skill-card:hover {
+  transform: translateY(-5px);
+}
+
+.skill-card h3 {
+  margin-bottom: 10px;
+  color: #2196f3;
+}
+
+/* Skill Level */
+.level {
+  font-weight: bold;
+  font-size: 1rem;
+  margin-top: 10px;
+  padding: 6px 12px;
+  border-radius: 20px;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.level.advanced {
+  background-color: #d4edda;
+  color: #155724;
+  border: 1px solid #c3e6cb;
+}
+
+.level.intermediate {
+  background-color: #fff3cd;
+  color: #856404;
+  border: 1px solid #ffeeba;
+}
+
+.level.beginner {
+  background-color: #f8d7da;
+  color: #721c24;
+  border: 1px solid #f5c6cb;
+}
+
+/*....PROJECTS SECTION....*/
+.projects-section {
+  background: linear-gradient(to bottom right, #f8bbd0, #90caf9);
+  padding: 80px 20px;
+}
+
+.projects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 30px;
+  margin-top: 40px;
+}
+
+.project-card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 25px;
+  box-shadow: 0 5px 20px rgba(0, 0, 0, 0.06);
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.project-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.project-card h3 {
+  color: #2196f3;
+  margin-bottom: 10px;
+}
+
+.project-card p {
+  font-size: 0.95rem;
+  color: #555;
+  flex-grow: 1;
+}
+
+.tech-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 15px 0;
+}
+
+.tech-tags span {
+  background: #bbdefb;
+  color: #e91e63;
+  padding: 6px 12px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  font-weight: 500;
+  transition: background 0.3s ease;
+}
+
+.tech-tags span:hover {
+  background: #90caf9;
+  cursor: default;
+}
+
+/* CONTACT SECTION */
+.contact-section {
+  background: linear-gradient(135deg, #f8bbd0 0%, #90caf9 100%);
+  color: #222;
+  text-align: center;
+  padding: 80px 20px;
+}
+
+.contact-section h2 {
+  font-size: 2.5rem;
+  font-weight: 700;
+  margin-bottom: 0.5rem;
+}
+
+.contact-subtext {
+  max-width: 650px;
+  margin: 0 auto 40px;
+  font-size: 1.1rem;
+  color: #333;
+  line-height: 1.6;
+}
+
+.contact-content {
+  display: flex;
+  gap: 40px;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: stretch;
+  margin-top: 40px;
+}
+
+/* Form */
+.contact-form {
+  flex: 1 1 480px;
+  background: #fff;
+  padding: 2.5rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.15);
+  color: #333;
+  text-align: left;
+  transition: transform 0.3s ease;
+}
+
+.contact-form:hover {
+  transform: translateY(-5px);
+}
+
+.form-row {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  margin-bottom: 1rem;
+}
+
+.form-group {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}
+
+.form-group label {
+  margin-bottom: 0.5rem;
+  font-weight: 600;
+  color: #222;
+}
+
+.form-group input,
+.form-group textarea {
+  padding: 0.75rem 1rem;
+  border: 1px solid #ccc;
+  border-radius: 6px;
+  font-size: 1rem;
+  transition: all 0.3s ease;
+}
+
+.form-group input:focus,
+.form-group textarea:focus {
+  border-color: #e91e63;
+  box-shadow: 0 0 5px rgba(233, 30, 99, 0.3);
+  outline: none;
+}
+
+.contact-form button.btn.primary {
+  margin-top: 1rem;
+  padding: 0.8rem 1.8rem;
+  font-size: 1rem;
+  font-weight: bold;
+  border: 2px solid #e91e63;
+  border-radius: 6px;
+  background-color: #e91e63;
+  color: #fff;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.contact-form button.btn.primary:hover {
+  background-color: #fff;
+  color: #e91e63;
+}
+
+/* Connect Links */
+.connect-links {
+  flex: 1 1 300px;
+  padding: 2rem 1.5rem;
+  border-radius: 14px;
+  box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.connect-links:hover {
+  transform: translateY(-5px);
+}
+
+.connect-links h3 {
+  font-size: 1.6rem;
+  margin-bottom: 1.5rem;
+  color: #0f0e0e;
+  font-weight: 700;
+}
+
+/* Social Icons */
+.social-icons {
+  display: flex;
+  justify-content: center;
+  gap: 25px;
+}
+
+.social-icons a i {
+  font-size: 40px;
+  color: #444;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.social-icons a:hover i {
+  transform: scale(1.15);
+}
+
+.social-icons a[aria-label="LinkedIn"]:hover i {
+  color: #0077b5;
+}
+
+.social-icons a[aria-label="GitHub"]:hover i {
+  color: #333;
+}
+
+.social-icons a[aria-label="Instagram"]:hover i {
+  color: #e4405f;
+}
+
+/* Quote */
+blockquote {
+  font-style: italic;
+  margin-top: 50px;
+  font-size: 1.1rem;
+  color: #222;
+  opacity: 0.85;
+}
+
+/* FOOTER*/
+.footer {
+  background: linear-gradient(135deg, #1c1c1c, #292929);
+  color: #f1f1f1;
+  padding: 60px 20px 20px;
+  overflow: hidden;
+}
+
+.footer-content {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 40px;
+  animation: fadeUp 1.2s ease forwards;
+  opacity: 0;
+}
+
+.footer-left h3 span {
+  background: linear-gradient(90deg, #ffcc00, #ff8c00);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: 700;
+}
+
+.footer-left p {
+  max-width: 300px;
+  margin-top: 10px;
+  color: #ddd;
+  font-size: 0.95rem;
+  line-height: 1.6;
+}
+
+.footer-center h4,
+.footer-right h4 {
+  color: #fff;
+  margin-bottom: 10px;
+}
+
+.footer-center ul {
+  list-style: none;
+  padding: 0;
+}
+
+.footer-center ul li {
+  margin: 6px 0;
+}
+
+.footer-center ul li a {
+  color: #bbb;
+  transition: color 0.3s ease;
+}
+
+.footer-center ul li a:hover {
+  color: #ffcc00;
+}
+
+/* Footer Social */
+.footer-social {
+  display: flex;
+  gap: 15px;
+}
+
+.footer-social a {
+  color: #bbb;
+  font-size: 1.5rem;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.footer-social a:hover {
+  transform: scale(1.2);
+  color: #ff8c00;
+}
+
+.footer-bottom {
+  text-align: center;
+  margin-top: 40px;
+  border-top: 1px solid #444;
+  padding-top: 20px;
+  font-size: 0.9rem;
+  color: #aaa;
+}
+
+/* Animation */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* RESPONSIVE STYLES*/
+@media (max-width: 992px) {
+  .contact-content {
+    flex-direction: column;
+    align-items: center;
+  }
+}
+
+@media (max-width: 768px) {
+  .nav-links {
+    position: absolute;
+    top: 70px;
+    right: 0;
+    width: 200px;
+    background: #fff;
+    flex-direction: column;
+    border-left: 1px solid #ddd;
+    transform: translateX(100%);
+    transition: transform 0.3s ease;
+    box-shadow: -5px 5px 15px rgba(0,0,0,0.1);
+  }
+
+  .nav-links li {
+    border-bottom: 1px solid #eee;
+  }
+
+  .nav-links li a {
+    display: block;
+    padding: 15px 20px;
+  }
+
+  .nav-links.active {
+    transform: translateX(0);
+  }
+
+  .hamburger {
+    display: flex;
+  }
+}
+
+@media (max-width: 600px) {
+  .form-row {
+    flex-direction: column;
+  }
+
+  .contact-form {
+    padding: 1.8rem;
+  }
+
+  .social-icons i {
+    font-size: 32px;
+  }
+
+  .footer-content {
+    flex-direction: column;
+    text-align: center;
+  }
+}
+
+  </style>
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.6.0/css/all.min.css"
+  />
+</head>
+<body>
+    
+     
+  <!-- Header -->
+  <header class="navbar">
+    <nav class="container">
+      <h1 class="logo"><span>My Portfolio</span></h1>
+
+      <!-- Hamburger Menu -->
+      <div class="hamburger" id="hamburger">
+        <span></span>
+        <span></span>
+        <span></span>
+      </div>
+
+      <ul class="nav-links" id="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="home" class="hero-section">
+    <div class="overlay"></div>
+    <div class="container hero-content">
+      <div class="hero-text">
+        <h1 class="typing-animation">
+         Hi, I'm <span class="name" id="animatedName"></span></h1>
+
+        <p class="tagline">Future Full Stack Developer</p>
+        <p class="subtext">
+          Passionate about creating beautiful, functional web experiences and learning new technologies.
+        </p>
+        <div class="hero-buttons">
+          <a href="#" class="btn primary">Download CV</a>
+          <a href="#projects" class="btn outline">View Projects</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <img src="https://cdn.vectorstock.com/i/500p/01/62/software-developer-cartoon-vector-58780162.jpg" alt="Shruti Tambare" />
+      </div>
+    </div>
+  </section>
+
+  <!-- About Section -->
+  <section id="about" class="about-section">
+    <div class="container">
+      <h2>About <span>Me</span></h2>
+      <div class="divider"></div>
+      <div class="about-card">
+        <p>
+          Hello! I'm a <strong>Bachelor of Computer Applications (BCA)</strong> student in my second year, passionate about <strong>web development</strong> and <strong>software engineering</strong>.
+        </p>
+        <p>
+          My journey into tech started with curiosity and grew into a mission to solve meaningful problems through code. I enjoy building responsive, user-friendly websites and learning new technologies.
+        </p>
+        <p>
+          Beyond code, I value collaboration, clean design, and continual growth. I love challenges that help me grow as a developer.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Skills Section -->
+  <section id="skills" class="skills-section">
+    <div class="container">
+      <h2>Technical <span>Skills</span></h2>
+      <div class="divider"></div>
+      <div class="skills-grid">
+        <div class="skill-card"><h3>HTML</h3><p class="level advanced">Advanced</p></div>
+        <div class="skill-card"><h3>CSS</h3><p class="level advanced">Advanced</p></div>
+        <div class="skill-card"><h3>JavaScript</h3><p class="level intermediate">Intermediate</p></div>
+        <div class="skill-card"><h3>PHP</h3><p class="level beginner">Beginner</p></div>
+        <div class="skill-card"><h3>SQL</h3><p class="level intermediate">Intermediate</p></div>
+        <div class="skill-card"><h3>C</h3><p class="level advanced">Advanced</p></div>
+        <div class="skill-card"><h3>Java</h3><p class="level beginner">Beginner</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Projects Section -->
+  <section id="projects" class="projects-section">
+    <div class="container">
+      <h2>Featured <span>Projects</span></h2>
+      <div class="divider"></div>
+      <div class="projects-grid">
+
+        <div class="project-card">
+          <h3>Responsive Portfolio Website</h3>
+          <img src="https://repository-images.githubusercontent.com/450850663/b706e634-a4d6-45b2-80ef-21f125ab8863" alt="Portfolio Project" />
+          <p>A modern, fully responsive personal portfolio built with HTML5, CSS3, and vanilla JavaScript.</p>
+          <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <a href="#" class="btn small">View Project</a>
+        </div>
+
+        <div class="project-card">
+          <h3>To-Do List App</h3>
+          <img src="https://images.ui8.net/uploads/6-to-do-list-mobile-app-app-uiux_1743881314180.jpg" alt="To-Do App" />
+          <p>A clean and minimal task manager app with add, delete, and mark-as-done features.</p>
+          <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <a href="#" class="btn small">View Project</a>
+        </div>
+
+        <div class="project-card">
+          <h3>Landing Page</h3>
+          <img src="https://img.freepik.com/free-vector/gradient-landing-landing-page-with-geometric-liquid-shapes_23-2148261362.jpg" alt="Landing Page" />
+          <p>A clean, modern landing page with animations and responsive layout.</p>
+          <div class="tech-tags"><span>HTML</span><span>CSS</span><span>JavaScript</span></div>
+          <a href="#" class="btn small">View Project</a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section">
+    <div class="container">
+      <h2>Let's <span>Connect</span></h2>
+      <p class="contact-subtext">
+        Have a question or want to work together? Fill out the form below and I'll get back to you soon.
+      </p>
+
+      <div class="contact-content">
+        <form class="contact-form" action="mailto:shruti@example.com" method="POST" enctype="text/plain">
+          <div class="form-row">
+            <div class="form-group">
+              <label for="firstName">First Name</label>
+              <input type="text" id="firstName" name="firstName" required />
+            </div>
+            <div class="form-group">
+              <label for="lastName">Last Name</label>
+              <input type="text" id="lastName" name="lastName" required />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="email">Email</label>
+            <input type="email" id="email" name="email" required />
+          </div>
+
+          <div class="form-group">
+            <label for="message">Message</label>
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </div>
+
+          <button type="submit" class="btn primary">Send Message</button>
+        </form>
+
+        <div class="connect-links">
+          <h3>Connect With Me</h3>
+          <div class="social-icons">
+            <a href="https://www.linkedin.com/in/your-profile" target="_blank" aria-label="LinkedIn"><i class="fa-brands fa-linkedin"></i></a>
+            <a href="https://github.com/your-profile" target="_blank" aria-label="GitHub"><i class="fa-brands fa-github"></i></a>
+            <a href="https://www.instagram.com/your-profile" target="_blank" aria-label="Instagram"><i class="fa-brands fa-instagram"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <blockquote>"The only way to do great work is to love what you do." – Steve Jobs</blockquote>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-content">
+      <div class="footer-left">
+        <h3><span>Shruti Tambare</span></h3>
+        <p>Future Full Stack Developer | Crafting beautiful and functional web experiences.</p>
+      </div>
+
+      <div class="footer-center">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#home">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#skills">Skills</a></li>
+          <li><a href="#projects">Projects</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-right">
+        <h4>Follow Me</h4>
+        <div class="footer-social">
+          <a href="https://www.linkedin.com/in/your-profile" target="_blank"><i class="fa-brands fa-linkedin"></i></a>
+          <a href="https://github.com/your-profile" target="_blank"><i class="fa-brands fa-github"></i></a>
+          <a href="https://www.instagram.com/your-profile" target="_blank"><i class="fa-brands fa-instagram"></i></a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <p>© 2025 Shruti Tambare | Built with ❤️ using HTML, CSS & JavaScript.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript-->
+
+  <script>
+     document.addEventListener('DOMContentLoaded', () => {
+  /* -----------------------------------
+     1️⃣ Animate sections on scroll
+  ----------------------------------- */
+  const animatedSections = document.querySelectorAll(
+    '.about-card, .skills-grid, .projects-grid, .contact-section'
+  );
+
+  const observer = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('animate');
+        }
+      });
+    },
+    { threshold: 0.1 }
+  );
+
+  animatedSections.forEach((section) => observer.observe(section));
+
+  /* -----------------------------------
+     2️⃣ Smooth scroll for navigation links
+  ----------------------------------- */
+  document.querySelectorAll('.nav-links a').forEach((anchor) => {
+    anchor.addEventListener('click', (e) => {
+      e.preventDefault();
+
+      const targetId = anchor.getAttribute('href').substring(1);
+      const targetSection = document.getElementById(targetId);
+
+      if (targetSection) {
+        window.scrollTo({
+          top: targetSection.offsetTop - 60,
+          behavior: 'smooth',
+        });
+      }
+    });
+  });
+
+  /* -----------------------------------
+     3️⃣ Hamburger menu toggle
+  ----------------------------------- */
+  const hamburger = document.getElementById('hamburger');
+  const navLinks = document.getElementById('nav-links');
+
+  if (hamburger && navLinks) {
+    hamburger.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+  }
+
+  /* -----------------------------------
+     4️⃣ Infinite typing animation for name
+  ----------------------------------- */
+  const nameElement = document.getElementById('animatedName');
+  const nameText = 'Shruti Tambare';
+
+  if (nameElement) {
+    let index = 0;
+
+    function typeAnimation() {
+      nameElement.textContent += nameText.charAt(index);
+      index++;
+
+      if (index < nameText.length) {
+        setTimeout(typeAnimation, 150); // typing speed
+      } else {
+        setTimeout(() => {
+          nameElement.textContent = '';
+          index = 0;
+          typeAnimation();
+        }, 1000); // delay before restarting
+      }
+    }
+
+    typeAnimation();
+  }
+});
+
+  </script>
+
+</body>
+</html>
